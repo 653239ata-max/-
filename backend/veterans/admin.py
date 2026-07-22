@@ -1,11 +1,6 @@
 from django.contrib import admin
 
-from .models import Veteran, MilitaryService, VeteranDocument
-
-
-class MilitaryServiceInline(admin.TabularInline):
-    model = MilitaryService
-    extra = 0
+from .models import Veteran, VeteranDocument
 
 
 class VeteranDocumentInline(admin.TabularInline):
@@ -16,57 +11,44 @@ class VeteranDocumentInline(admin.TabularInline):
 @admin.register(Veteran)
 class VeteranAdmin(admin.ModelAdmin):
     list_display = (
-        "last_name",
-        "first_name",
-        "middle_name",
-        "category",
-        "status",
+        "full_name",
         "birth_date",
-        "community",
-        "settlement",
         "phone",
+        "settlement",
+        "veteran_status",
+        "ubd",
     )
 
     list_filter = (
-        "category",
-        "status",
-        "community",
         "settlement",
-        "gender",
+        "veteran_status",
+        "ubd",
+        "support_status",
     )
 
     search_fields = (
-        "last_name",
-        "first_name",
-        "middle_name",
-        "tax_number",
+        "full_name",
         "phone",
+        "registered_address",
+        "actual_address",
     )
 
-    inlines = (
-        MilitaryServiceInline,
-        VeteranDocumentInline,
-    )
+    ordering = ("full_name",)
 
-
-@admin.register(MilitaryService)
-class MilitaryServiceAdmin(admin.ModelAdmin):
-    list_display = (
-        "veteran",
-        "unit",
-        "position",
-        "rank",
-        "start_date",
-        "end_date",
-    )
+    inlines = (VeteranDocumentInline,)
 
 
 @admin.register(VeteranDocument)
 class VeteranDocumentAdmin(admin.ModelAdmin):
     list_display = (
+        "title",
         "veteran",
-        "document_type",
-        "series",
-        "number",
-        "issue_date",
+        "uploaded_at",
     )
+
+    search_fields = (
+        "title",
+        "veteran__full_name",
+    )
+
+    ordering = ("-uploaded_at",)
