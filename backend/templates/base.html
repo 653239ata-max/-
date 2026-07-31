@@ -1,59 +1,76 @@
 {% load static %}
 <!DOCTYPE html>
+
 <html lang="uk">
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1">
+
+    <meta
+        name="description"
+        content="Ветеранська інформаційна система">
 
     <title>
+
         {% block title %}
             Ветеранська інформаційна система
         {% endblock %}
+
     </title>
 
     <!-- Bootstrap -->
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
 
     <!-- Bootstrap Icons -->
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-          rel="stylesheet">
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+        rel="stylesheet">
 
-    <!-- CSS -->
+    <!-- Main CSS -->
 
-    <link href="{% static 'css/style.css' %}"
-          rel="stylesheet">
+    <link
+        href="{% static 'css/style.css' %}"
+        rel="stylesheet">
+
+    {% block extra_css %}
+    {% endblock %}
 
 </head>
 
 <body>
 
-<div class="wrapper">
+    <div class="wrapper">
 
-    {% include "includes/sidebar.html" %}
+        {% include "includes/sidebar.html" %}
 
-    <div class="content">
+        <div class="content">
 
-        {% include "includes/navbar.html" %}
+            {% include "includes/navbar.html" %}
 
-        <main class="container-fluid py-4">
+            <main class="container-fluid py-4">
 
-            {% block content %}
-            {% endblock %}
+                {% block content %}
+                {% endblock %}
 
-        </main>
+            </main>
+
+        </div>
 
     </div>
 
-</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}
+    {% endblock %}
 
 </body>
 

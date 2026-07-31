@@ -11,12 +11,13 @@ class VeteranDocumentInline(admin.TabularInline):
 @admin.register(Veteran)
 class VeteranAdmin(admin.ModelAdmin):
     list_display = (
+        "vis_number",
         "full_name",
-        "birth_date",
         "phone",
         "settlement",
         "veteran_status",
         "ubd",
+        "is_archived",
     )
 
     list_filter = (
@@ -24,18 +25,30 @@ class VeteranAdmin(admin.ModelAdmin):
         "veteran_status",
         "ubd",
         "support_status",
+        "is_archived",
     )
 
     search_fields = (
+        "vis_number",
         "full_name",
         "phone",
         "registered_address",
         "actual_address",
     )
 
-    ordering = ("full_name",)
+    ordering = (
+        "full_name",
+    )
 
-    inlines = (VeteranDocumentInline,)
+    readonly_fields = (
+        "vis_number",
+        "created_at",
+        "updated_at",
+    )
+
+    inlines = (
+        VeteranDocumentInline,
+    )
 
 
 @admin.register(VeteranDocument)
@@ -48,7 +61,10 @@ class VeteranDocumentAdmin(admin.ModelAdmin):
 
     search_fields = (
         "title",
+        "veteran__vis_number",
         "veteran__full_name",
     )
 
-    ordering = ("-uploaded_at",)
+    ordering = (
+        "-uploaded_at",
+    )

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}
-Видалення особи
+Архівування особи
 {% endblock %}
 
 {% block content %}
@@ -10,40 +10,53 @@
 
     <div class="col-lg-6">
 
-        <div class="card border-danger shadow-sm">
+        <div class="card border-warning shadow-sm">
 
-            <div class="card-header bg-danger text-white">
+            <div class="card-header bg-warning">
 
                 <h3 class="mb-0">
-                    Видалення особи
+
+                    Архівування особи
+
                 </h3>
 
             </div>
 
             <div class="card-body">
 
-                <p class="mb-4">
+                <div class="alert alert-warning">
 
-                    Ви дійсно бажаєте видалити особу
+                    <i class="bi bi-archive"></i>
 
-                    <strong>
-                        "{{ person.full_name }}"
-                    </strong>?
+                    Особа <strong>{{ person.full_name }}</strong>
+                    буде перенесена до архіву.
 
-                </p>
+                    <br><br>
+
+                    Дані <strong>не будуть видалені</strong> і їх можна буде
+                    відновити пізніше.
+
+                </div>
 
                 <form method="post">
 
                     {% csrf_token %}
 
-                    <button type="submit"
-                            class="btn btn-danger">
-                        Видалити
+                    <button
+                        type="submit"
+                        class="btn btn-warning">
+
+                        <i class="bi bi-archive"></i>
+
+                        Архівувати
+
                     </button>
 
                     <a href="{% url 'veterans:persons_list' %}"
                        class="btn btn-secondary">
+
                         Скасувати
+
                     </a>
 
                 </form>

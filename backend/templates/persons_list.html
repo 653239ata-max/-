@@ -9,35 +9,84 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
 
     <div>
+
         <h2 class="mb-1">Реєстр осіб</h2>
+
         <p class="text-muted mb-0">
-            Загальна кількість: {{ persons|length }}
+
+            Всього осіб:
+            <strong>{{ persons|length }}</strong>
+
         </p>
+
     </div>
 
-    <a href="{% url 'veterans:person_create' %}"
-       class="btn btn-primary">
-        <i class="bi bi-plus-circle"></i>
-        Додати особу
-    </a>
+    <div class="d-flex">
+
+        <form method="get" class="me-2">
+
+            <div class="input-group">
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Пошук за № ВІС, ПІБ або телефоном">
+
+                <button class="btn btn-outline-secondary">
+
+                    <i class="bi bi-search"></i>
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <a href="{% url 'veterans:person_create' %}"
+           class="btn btn-primary">
+
+            <i class="bi bi-plus-circle"></i>
+
+            Додати особу
+
+        </a>
+
+    </div>
 
 </div>
 
 <div class="card shadow-sm">
 
-    <div class="card-body p-0">
+    <div class="table-responsive">
 
-        <table class="table table-hover mb-0">
+        <table class="table table-hover align-middle mb-0">
 
             <thead class="table-light">
 
                 <tr>
+
+                    <th width="120">№ ВІС</th>
+
                     <th>ПІБ</th>
-                    <th>Дата народження</th>
-                    <th>Телефон</th>
-                    <th>Статус</th>
-                    <th>Населений пункт</th>
-                    <th width="170">Дії</th>
+
+                    <th width="130">Телефон</th>
+
+                    <th width="170">Населений пункт</th>
+
+                    <th width="170">Статус</th>
+
+                    <th width="80">УБД</th>
+
+                    <th width="170">Супровід</th>
+
+                    <th width="120" class="text-center">
+
+                        Дії
+
+                    </th>
+
                 </tr>
 
             </thead>
@@ -48,26 +97,134 @@
 
                 <tr>
 
-                    <td>{{ person.full_name }}</td>
+                    <td>
 
-                    <td>{{ person.birth_date }}</td>
+                        <a href="{% url 'veterans:person_detail' person.id %}"
+                           class="text-decoration-none fw-bold">
 
-                    <td>{{ person.phone }}</td>
+                            {{ person.vis_number }}
 
-                    <td>{{ person.get_veteran_status_display }}</td>
+                        </a>
 
-                    <td>{{ person.get_settlement_display }}</td>
+                    </td>
 
                     <td>
 
+                        <a href="{% url 'veterans:person_detail' person.id %}"
+                           class="text-decoration-none text-dark">
+
+                            <strong>
+
+                                {{ person.full_name }}
+
+                            </strong>
+
+                        </a>
+
+                        <br>
+
+                        <small class="text-muted">
+
+                            {{ person.birth_date|date:"d.m.Y" }}
+
+                        </small>
+
+                    </td>
+
+                    <td>
+
+                        {{ person.phone|default:"—" }}
+
+                    </td>
+
+                    <td>
+
+                        {{ person.get_settlement_display }}
+
+                    </td>
+
+                    <td>
+
+                        {% if person.veteran_status == "military" %}
+
+                            <span class="badge bg-primary">
+
+                                Військовослужбовець
+
+                            </span>
+
+                        {% elif person.veteran_status == "veteran" %}
+
+                            <span class="badge bg-success">
+
+                                Ветеран
+
+                            </span>
+
+                        {% elif person.veteran_status == "demobilized" %}
+
+                            <span class="badge bg-secondary">
+
+                                Демобілізований
+
+                            </span>
+
+                        {% elif person.veteran_status == "deceased" %}
+
+                            <span class="badge bg-danger">
+
+                                Загиблий
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-dark">
+
+                                {{ person.get_veteran_status_display }}
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td class="text-center">
+
+                        {% if person.ubd %}
+
+                            ✅
+
+                        {% else %}
+
+                            —
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ person.get_support_status_display }}
+
+                    </td>
+
+                    <td class="text-center">
+
                         <a href="{% url 'veterans:person_update' person.id %}"
-                           class="btn btn-sm btn-outline-primary">
+                           class="btn btn-sm btn-outline-primary"
+                           title="Редагувати">
+
                             <i class="bi bi-pencil"></i>
+
                         </a>
 
                         <a href="{% url 'veterans:person_delete' person.id %}"
-                           class="btn btn-sm btn-outline-danger">
-                            <i class="bi bi-trash"></i>
+                           class="btn btn-sm btn-outline-danger"
+                           title="Архівувати">
+
+                            <i class="bi bi-archive"></i>
+
                         </a>
 
                     </td>
@@ -78,10 +235,14 @@
 
                 <tr>
 
-                    <td colspan="6"
-                        class="text-center py-5 text-muted">
+                    <td colspan="8"
+                        class="text-center py-5">
 
-                        Реєстр поки що порожній
+                        <div class="text-muted">
+
+                            Реєстр поки що порожній
+
+                        </div>
 
                     </td>
 

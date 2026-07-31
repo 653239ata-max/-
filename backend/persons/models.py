@@ -49,6 +49,13 @@ PHONE_VALIDATOR = RegexValidator(
 
 
 class Veteran(models.Model):
+    vis_number = models.CharField(
+        "Номер ВІС",
+        max_length=20,
+        unique=True,
+        blank=True,
+    )
+
     full_name = models.CharField(
         "ПІБ",
         max_length=255
@@ -133,6 +140,11 @@ class Veteran(models.Model):
         blank=True
     )
 
+    is_archived = models.BooleanField(
+        "В архіві",
+        default=False
+    )
+
     created_at = models.DateTimeField(
         "Створено",
         auto_now_add=True
@@ -144,11 +156,22 @@ class Veteran(models.Model):
     )
 
     class Meta:
-        verbose_name = "Ветеран"
-        verbose_name_plural = "Ветерани"
+        verbose_name = "Особа"
+        verbose_name_plural = "Особи"
         ordering = ["full_name"]
 
+    def save(self, *args, **kwargs):
+        is_new = self.pk is None
+
+        super().save(*args, **kwargs)
+
+        if is_new and not self.vis_number:
+            self.vis_number = f"VIS-{self.pk:06d}"
+            super().save(update_fields=["vis_number"])
+
     def __str__(self):
+        if self.vis_number:
+            return f"{self.vis_number} - {self.full_name}"
         return self.full_name
 
 
@@ -157,7 +180,7 @@ class VeteranDocument(models.Model):
         Veteran,
         on_delete=models.CASCADE,
         related_name="documents",
-        verbose_name="Ветеран"
+        verbose_name="Особа"
     )
 
     title = models.CharField(
@@ -176,8 +199,8 @@ class VeteranDocument(models.Model):
     )
 
     class Meta:
-        verbose_name = "Документ ветерана"
-        verbose_name_plural = "Документи ветеранів"
+        verbose_name = "Документ"
+        verbose_name_plural = "Документи"
         ordering = ["-uploaded_at"]
 
     def __str__(self):

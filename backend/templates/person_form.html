@@ -6,46 +6,247 @@
 
 {% block content %}
 
-<div class="row justify-content-center">
+<div class="container-fluid">
 
-    <div class="col-lg-8">
+    <div class="card shadow-sm">
 
-        <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
 
-            <div class="card-header">
+            <h3 class="mb-0">
+                {{ title }}
+            </h3>
 
-                <h3 class="mb-0">
-                    {{ title }}
-                </h3>
+        </div>
 
-            </div>
+        <div class="card-body">
 
-            <div class="card-body">
+            {% if form.errors %}
 
-                <form method="post"
-                      enctype="multipart/form-data">
+                <div class="alert alert-danger">
 
-                    {% csrf_token %}
+                    <strong>Будь ласка, виправте помилки у формі.</strong>
 
-                    {{ form.as_p }}
+                    {{ form.non_field_errors }}
 
-                    <div class="mt-4">
+                </div>
 
-                        <button type="submit"
-                                class="btn btn-primary">
-                            Зберегти
-                        </button>
+            {% endif %}
 
-                        <a href="{% url 'veterans:persons_list' %}"
-                           class="btn btn-secondary">
-                            Скасувати
-                        </a>
+            <form method="post" novalidate>
+
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <div class="col-lg-6 mb-3">
+
+                        <label class="form-label">
+
+                            {{ form.full_name.label }}
+
+                        </label>
+
+                        {{ form.full_name }}
 
                     </div>
 
-                </form>
+                    <div class="col-lg-3 mb-3">
 
-            </div>
+                        <label class="form-label">
+
+                            {{ form.birth_date.label }}
+
+                        </label>
+
+                        {{ form.birth_date }}
+
+                    </div>
+
+                    <div class="col-lg-3 mb-3">
+
+                        <label class="form-label">
+
+                            {{ form.phone.label }}
+
+                        </label>
+
+                        {{ form.phone }}
+
+                    </div>
+
+                    <div class="col-lg-6 mb-3">
+
+                        <label class="form-label">
+
+                            {{ form.settlement.label }}
+
+                        </label>
+
+                        {{ form.settlement }}
+
+                    </div>
+
+                    <div class="col-lg-6 mb-3">
+
+                        <label class="form-label">
+
+                            {{ form.veteran_status.label }}
+
+                        </label>
+
+                        {{ form.veteran_status }}
+
+                    </div>
+
+                    <div class="col-12 mb-3">
+
+                        <label class="form-label">
+
+                            {{ form.registered_address.label }}
+
+                        </label>
+
+                        {{ form.registered_address }}
+
+                    </div>
+
+                    <div class="col-12 mb-3">
+
+                        <label class="form-label">
+
+                            {{ form.actual_address.label }}
+
+                        </label>
+
+                        {{ form.actual_address }}
+
+                    </div>
+
+                    <div class="col-lg-6 mb-3">
+
+                        <label class="form-label">
+
+                            {{ form.service_start.label }}
+
+                        </label>
+
+                        {{ form.service_start }}
+
+                    </div>
+
+                    <div class="col-lg-6 mb-3">
+
+                        <label class="form-label">
+
+                            {{ form.service_end.label }}
+
+                        </label>
+
+                        {{ form.service_end }}
+
+                    </div>
+
+                    <div class="col-12 mb-4">
+
+                        <div class="form-check">
+
+                            {{ form.ubd }}
+
+                            <label class="form-check-label ms-2">
+
+                                {{ form.ubd.label }}
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-12 mb-4">
+
+                        <h5 class="mb-3">
+
+                            Види супроводу
+
+                        </h5>
+
+                        {{ form.support_types }}
+
+                    </div>
+
+                    <div class="col-lg-6 mb-3">
+
+                        <label class="form-label">
+
+                            {{ form.support_status.label }}
+
+                        </label>
+
+                        {{ form.support_status }}
+
+                    </div>
+
+                    <div class="col-lg-3 mb-3">
+
+                        <label class="form-label">
+
+                            {{ form.support_start.label }}
+
+                        </label>
+
+                        {{ form.support_start }}
+
+                    </div>
+
+                    <div class="col-lg-3 mb-3">
+
+                        <label class="form-label">
+
+                            {{ form.support_end.label }}
+
+                        </label>
+
+                        {{ form.support_end }}
+
+                    </div>
+
+                    <div class="col-12 mb-4">
+
+                        <label class="form-label">
+
+                            {{ form.notes.label }}
+
+                        </label>
+
+                        {{ form.notes }}
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="d-flex gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary">
+
+                        Зберегти
+
+                    </button>
+
+                    <a
+                        href="{% url 'persons:persons_list' %}"
+                        class="btn btn-outline-secondary">
+
+                        Скасувати
+
+                    </a>
+
+                </div>
+
+            </form>
 
         </div>
 

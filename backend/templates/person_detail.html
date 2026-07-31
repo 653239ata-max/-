@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ person.full_name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="mb-1">
+
+            {{ person.full_name }}
+
+        </h2>
+
+        <div class="text-muted">
+
+            № ВІС:
+            <strong>{{ person.vis_number }}</strong>
+
+        </div>
+
+    </div>
+
+    <div class="d-flex gap-2">
+
+        <a
+            href="{% url 'persons:person_update' person.id %}"
+            class="btn btn-primary">
+
+            Редагувати
+
+        </a>
+
+        <a
+            href="{% url 'persons:persons_list' %}"
+            class="btn btn-outline-secondary">
+
+            До реєстру
+
+        </a>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-lg-6">
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header">
+
+                <strong>Особисті дані</strong>
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-borderless align-middle mb-0">
+
+                    <tr>
+                        <th width="220">ПІБ</th>
+                        <td>{{ person.full_name }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Дата народження</th>
+                        <td>{{ person.birth_date|date:"d.m.Y" }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Телефон</th>
+                        <td>{{ person.phone|default:"—" }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Населений пункт</th>
+                        <td>{{ person.get_settlement_display }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Адреса реєстрації</th>
+                        <td>{{ person.registered_address|default:"—" }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Фактичне проживання</th>
+                        <td>{{ person.actual_address|default:"—" }}</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6">
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header">
+
+                <strong>Військова інформація</strong>
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-borderless align-middle mb-0">
+
+                    <tr>
+                        <th width="220">Статус</th>
+                        <td>{{ person.get_veteran_status_display }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Посвідчення УБД</th>
+                        <td>
+
+                            {% if person.ubd %}
+
+                                Так
+
+                            {% else %}
+
+                                Ні
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+                        <th>Початок служби</th>
+                        <td>{{ person.service_start|date:"d.m.Y"|default:"—" }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Закінчення служби</th>
+                        <td>{{ person.service_end|date:"d.m.Y"|default:"—" }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Статус супроводу</th>
+                        <td>{{ person.get_support_status_display }}</td>
+                    </tr>
+
+                    <tr>
+
+                        <th>Види супроводу</th>
+
+                        <td>
+
+                            {% if support_types %}
+
+                                {% for item in support_types %}
+
+                                    <span class="badge bg-primary me-1 mb-1">
+
+                                        {{ item }}
+
+                                    </span>
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                —
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+
+        <strong>Примітки</strong>
+
+    </div>
+
+    <div class="card-body">
+
+        {% if person.notes %}
+
+            {{ person.notes|linebreaks }}
+
+        {% else %}
+
+            <span class="text-muted">
+
+                Примітки відсутні.
+
+            </span>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
